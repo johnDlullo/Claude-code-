@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parla Italiano — Learn Italian with Passion</title>
+  <meta name="description" content="Master Italian through authentic culture, structured lessons, and the beauty of la bella lingua. Begin your journey today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    /* ─────────────────────────────────────────
+       PARLA ITALIANO — Full-page stylesheet
+       Italian Tricolore: Green · White · Red
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Italian flag palette */
+      --verde:        #009246;
+      --verde-mid:    #00b355;
+      --verde-light:  #00d468;
+      --verde-pale:   rgba(0,146,70,.12);
+      --bianco:       #f5f0e8;
+      --bianco-dim:   #c8c0aa;
+      --rosso:        #ce2b37;
+      --rosso-mid:    #e8303e;
+      --rosso-light:  #ff4d5a;
+      --rosso-pale:   rgba(206,43,55,.12);
+
+      /* Dark backgrounds */
+      --black:        #080808;
+      --near-black:   #0e0e0e;
+      --dark-1:       #141414;
+      --dark-2:       #1c1c1c;
+      --dark-3:       #242424;
+      --dark-4:       #2e2e2e;
+
+      /* Text */
+      --text-bright:  #f0ebe0;
+      --text-body:    #c4baa8;
+      --text-muted:   #7a7060;
+      --gold:         #e8c87a;
+      --gold-bright:  #f5d98a;
+
+      /* Borders */
+      --border-green: rgba(0,180,85,.3);
+      --border-red:   rgba(206,43,55,.3);
+      --border-white: rgba(245,240,232,.12);
+
+      /* Glows */
+      --glow-green:   0 0 30px rgba(0,180,85,.35);
+      --glow-red:     0 0 30px rgba(206,43,55,.35);
+      --glow-gold:    0 0 30px rgba(232,200,122,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      background: var(--black);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark-1); }
+    ::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 3px; }
+
+    /* ─── Keyframes ─── */
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .82; }
+    }
+    @keyframes pulse-border {
+      0%,100% { border-color: var(--border-green); }
+      50%      { border-color: rgba(0,180,85,.6); }
+    }
+    @keyframes tricolore-glow {
+      0%,100% { box-shadow: 0 0 0 rgba(0,146,70,0); }
+      50%      { box-shadow: 0 0 40px rgba(0,146,70,.25); }
+    }
+
+    /* ────────────────────────
+       TRICOLORE TOP BAR
+    ──────────────────────── */
+    .tricolore-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--verde) 0% 33.3%, var(--bianco) 33.3% 66.6%, var(--rosso) 66.6% 100%);
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+    }
+
+    /* ────────────────────────
+       NAVIGATION
+    ──────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 5px;
+      left: 0; right: 0;
+      z-index: 999;
+      background: rgba(8,8,8,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,180,85,.2);
+      padding: 0 3rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--verde-light);
+      text-decoration: none;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--rosso-light); }
+
+    .site-nav {
+      display: flex;
+      gap: .2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .site-nav a {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--bianco-dim);
+      text-decoration: none;
+      padding: .4rem .9rem;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      transition: all .25s;
+    }
+
+    .site-nav a:hover {
+      color: var(--bianco);
+      border-color: var(--border-green);
+      background: var(--verde-pale);
+    }
+
+    .nav-cta {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      font-weight: 700 !important;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--black) !important;
+      text-decoration: none;
+      padding: .5rem 1.3rem !important;
+      background: var(--verde);
+      border: 1px solid var(--verde-mid) !important;
+      border-radius: 3px;
+      transition: all .25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--verde-mid) !important;
+      box-shadow: var(--glow-green);
+      transform: translateY(-1px);
+      color: var(--black) !important;
+    }
+
+    /* ────────────────────────
+       HERO
+    ──────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9rem 2rem 6rem;
+      overflow: hidden;
+    }
+
+    /* Deep layered background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 100%, rgba(0,120,55,.45) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 55% at 85% 100%, rgba(180,20,35,.4) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 50% 110%, rgba(0,80,30,.35) 0%, transparent 55%),
+        linear-gradient(180deg, #050505 0%, #0a120a 40%, #120808 70%, #080808 100%);
+      z-index: 0;
+    }
+
+    /* Noise texture */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    .hero > * { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .55em;
+      text-transform: uppercase;
+      color: var(--verde-light);
+      margin-bottom: 1.6rem;
+      animation: rise-in .8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -.01em;
+      color: var(--bianco);
+      margin-bottom: .4rem;
+      animation: rise-in 1s ease .12s both;
+    }
+
+    /* Gradient text for "Italiano" */
+    .hero-title .accent-word {
+      background: linear-gradient(135deg, var(--verde-light) 0%, var(--verde-mid) 40%, #00ff88 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .accent-red {
+      background: linear-gradient(135deg, var(--rosso-light) 0%, var(--rosso-mid) 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--bianco-dim);
+      margin-bottom: .5rem;
+      animation: rise-in 1s ease .25s both;
+    }
+
+    .hero-sub {
+      font-family: 'Cinzel', serif;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3.2rem;
+      animation: rise-in 1s ease .38s both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 4.5rem;
+      animation: rise-in 1s ease .5s both;
+    }
+
+    /* ─── Buttons ─── */
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, var(--verde) 0%, #007a3d 100%);
+      padding: 1rem 2.6rem;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 1px solid var(--verde-mid);
+      transition: all .3s;
+      box-shadow: 0 4px 20px rgba(0,146,70,.3);
+    }
+
+    .btn-green:hover {
+      background: linear-gradient(135deg, var(--verde-mid), var(--verde));
+      box-shadow: 0 6px 35px rgba(0,180,85,.5);
+      transform: translateY(-3px);
+    }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rosso) 0%, #a01f28 100%);
+      padding: 1rem 2.6rem;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 1px solid var(--rosso-mid);
+      transition: all .3s;
+      box-shadow: 0 4px 20px rgba(206,43,55,.3);
+    }
+
+    .btn-red:hover {
+      background: linear-gradient(135deg, var(--rosso-mid), var(--rosso));
+      box-shadow: 0 6px 35px rgba(206,43,55,.5);
+      transform: translateY(-3px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--bianco-dim);
+      background: transparent;
+      padding: 1rem 2.6rem;
+      border-radius: 3px;
+      text-decoration: none;
+      border: 1px solid rgba(245,240,232,.2);
+      transition: all .3s;
+    }
+
+    .btn-ghost:hover {
+      color: var(--bianco);
+      border-color: rgba(245,240,232,.45);
+      background: rgba(245,240,232,.06);
+      transform: translateY(-3px);
+    }
+
+    /* ─── Hero Stats ─── */
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border-green);
+      border-radius: 5px;
+      overflow: hidden;
+      animation: rise-in 1s ease .65s both;
+      max-width: 700px;
+      width: 100%;
+      animation: rise-in 1s ease .65s both, tricolore-glow 4s ease-in-out infinite;
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: 1.4rem 1rem;
+      border-right: 1px solid var(--border-green);
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--verde-light);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .stat-label {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ────────────────────────
+       SECTION LAYOUT
+    ──────────────────────── */
+    .section {
+      padding: 6rem 3rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-dark { background: var(--near-black); }
+    .section-darker { background: var(--black); }
+    .section-green { background: linear-gradient(180deg, var(--black) 0%, #020d06 50%, var(--black) 100%); }
+    .section-red   { background: linear-gradient(180deg, var(--black) 0%, #0d0204 50%, var(--black) 100%); }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .5em;
+      text-transform: uppercase;
+      color: var(--verde-light);
+      text-align: center;
+      margin-bottom: .9rem;
+    }
+
+    .eyebrow-red { color: var(--rosso-mid); }
+
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--bianco);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: .7rem;
+    }
+
+    .section-sub {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 1rem;
+    }
+
+    /* Tricolore divider */
+    .tricolore-divider {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      max-width: 380px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .tricolore-divider::before { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--verde), transparent); }
+    .tricolore-divider::after  { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--rosso), transparent); }
+
+    .tricolore-divider span {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--bianco-dim);
+      white-space: nowrap;
+    }
+
+    /* ────────────────────────
+       WHY ITALIAN
+    ──────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) { .why-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 580px) { .why-grid { grid-template-columns: 1fr; } }
+
+    .why-card {
+      background: var(--dark-1);
+      border: 1px solid var(--border-white);
+      border-radius: 6px;
+      padding: 2.2rem 1.8rem;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--verde), var(--bianco), var(--rosso));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-green);
+      background: var(--dark-2);
+    }
+
+    .why-card:hover::after { opacity: 1; }
+
+    .why-icon {
+      font-size: 2.6rem;
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .why-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--bianco);
+      margin-bottom: .7rem;
+    }
+
+    .why-card p {
+      font-size: .97rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    /* ────────────────────────
+       COURSE LEVELS
+    ──────────────────────── */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) { .levels-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; } }
+
+    .level-card {
+      background: var(--dark-1);
+      border: 1px solid var(--border-white);
+      border-radius: 8px;
+      padding: 2.6rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Coloured top accent bar per card */
+    .level-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .card-beginner::before  { background: linear-gradient(90deg, var(--verde), var(--verde-mid)); }
+    .card-featured::before  { background: linear-gradient(90deg, var(--verde), var(--bianco), var(--rosso)); }
+    .card-advanced::before  { background: linear-gradient(90deg, var(--rosso-mid), var(--rosso)); }
+
+    .card-featured {
+      border-color: var(--border-green);
+      background: var(--dark-2);
+      box-shadow: 0 0 40px rgba(0,146,70,.1);
+    }
+
+    .level-badge {
+      position: absolute;
+      top: 1.4rem; right: 1.4rem;
+      font-family: 'Cinzel', serif;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 2px;
+    }
+
+    .badge-green  { background: rgba(0,146,70,.2);   color: var(--verde-light); border: 1px solid rgba(0,146,70,.4); }
+    .badge-white  { background: rgba(245,240,232,.1); color: var(--bianco-dim);  border: 1px solid rgba(245,240,232,.3); }
+    .badge-red    { background: rgba(206,43,55,.18);  color: var(--rosso-light); border: 1px solid rgba(206,43,55,.35); }
+
+    .level-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--dark-4);
+      margin-bottom: .4rem;
+    }
+
+    .card-featured .level-num { color: rgba(0,146,70,.2); }
+    .card-advanced .level-num  { color: rgba(206,43,55,.2); }
+
+    .level-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      color: var(--bianco);
+      margin-bottom: .2rem;
+    }
+
+    .level-italian {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--verde-light);
+      margin-bottom: 1.4rem;
+    }
+
+    .card-advanced .level-italian { color: var(--rosso-mid); }
+
+    .level-desc {
+      font-size: .97rem;
+      color: var(--text-body);
+      line-height: 1.72;
+      margin-bottom: 1.8rem;
+      flex: 1;
+    }
+
+    .level-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .level-list li {
+      font-size: .9rem;
+      color: var(--text-muted);
+      padding: .32rem 0 .32rem 1.6rem;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+
+    .level-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--verde-light);
+    }
+
+    .card-advanced .level-list li::before { color: var(--rosso-mid); }
+
+    .level-btn {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      padding: .85rem;
+      border-radius: 3px;
+      transition: all .3s;
+    }
+
+    .btn-outline-green {
+      color: var(--verde-light);
+      border: 1px solid rgba(0,180,85,.35);
+      background: transparent;
+    }
+    .btn-outline-green:hover { background: var(--verde-pale); border-color: var(--verde-mid); }
+
+    .btn-solid-green {
+      color: #fff;
+      background: linear-gradient(135deg, var(--verde), #007a3d);
+      border: 1px solid var(--verde-mid);
+      box-shadow: 0 4px 16px rgba(0,146,70,.3);
+    }
+    .btn-solid-green:hover { box-shadow: 0 6px 30px rgba(0,180,85,.5); transform: translateY(-2px); }
+
+    .btn-outline-red {
+      color: var(--rosso-light);
+      border: 1px solid rgba(206,43,55,.35);
+      background: transparent;
+    }
+    .btn-outline-red:hover { background: var(--rosso-pale); border-color: var(--rosso-mid); }
+
+    /* ────────────────────────
+       CURRICULUM
+    ──────────────────────── */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 900px) { .curriculum-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .curriculum-grid { grid-template-columns: 1fr; } }
+
+    .curriculum-card {
+      background: var(--dark-1);
+      border: 1px solid var(--border-white);
+      border-radius: 5px;
+      padding: 1.8rem 1.5rem;
+      transition: all .3s;
+    }
+
+    .curriculum-card:hover {
+      border-color: var(--border-green);
+      background: var(--dark-2);
+      transform: translateY(-3px);
+    }
+
+    .curriculum-card .cc-icon {
+      font-size: 2rem;
+      margin-bottom: .9rem;
+      display: block;
+    }
+
+    .curriculum-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--verde-light);
+      margin-bottom: .6rem;
+    }
+
+    .curriculum-card p {
+      font-size: .9rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* ────────────────────────
+       CULTURE SPLIT SECTION
+    ──────────────────────── */
+    .culture-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) { .culture-split { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .culture-text .eyebrow { text-align: left; }
+
+    .culture-text .section-title {
+      text-align: left;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    .culture-text p {
+      color: var(--text-body);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+
+    .culture-text p:last-of-type { margin-bottom: 2rem; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: .9rem;
+    }
+
+    @media (max-width: 400px) { .pillars-grid { grid-template-columns: 1fr 1fr; } }
+
+    .pillar {
+      background: var(--dark-2);
+      border: 1px solid var(--border-white);
+      border-radius: 5px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all .3s;
+    }
+
+    .pillar:hover {
+      border-color: var(--border-green);
+      transform: translateY(-3px);
+    }
+
+    .pillar-icon { font-size: 1.9rem; margin-bottom: .6rem; display: block; }
+
+    .pillar-name {
+      font-family: 'Cinzel', serif;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--bianco-dim);
+      margin-bottom: .2rem;
+    }
+
+    .pillar-it {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    /* ────────────────────────
+       TESTIMONIALS
+    ──────────────────────── */
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 900px) { .test-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; } }
+
+    .testimonial {
+      background: var(--dark-1);
+      border: 1px solid var(--border-white);
+      border-radius: 6px;
+      padding: 2.2rem;
+      position: relative;
+      transition: border-color .3s;
+    }
+
+    .testimonial:hover { border-color: var(--border-green); }
+
+    .quote-mark {
+      font-family: 'EB Garamond', serif;
+      font-size: 5rem;
+      color: var(--verde);
+      opacity: .3;
+      line-height: .8;
+      margin-bottom: .5rem;
+    }
+
+    .testimonial-text {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-bottom: 1.8rem;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde), #004d24);
+      border: 2px solid var(--verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: .88rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-family: 'Cinzel', serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--bianco);
+    }
+
+    .author-detail {
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .stars { color: #f5c518; font-size: .85rem; letter-spacing: .1rem; margin-bottom: .3rem; }
+
+    /* ────────────────────────
+       FEATURE STRIP
+    ──────────────────────── */
+    .feature-strip {
+      background: var(--dark-2);
+      border-top: 1px solid var(--border-green);
+      border-bottom: 1px solid var(--border-green);
+      padding: 2.2rem 3rem;
+    }
+
+    .feature-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+
+    .feature-item .fi-icon {
+      font-size: 1.5rem;
+      color: var(--verde-light);
+    }
+
+    .feature-item .fi-text {
+      font-family: 'Cinzel', serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--bianco-dim);
+      text-transform: uppercase;
+    }
+
+    /* ────────────────────────
+       FINAL CTA
+    ──────────────────────── */
+    .cta-section {
+      position: relative;
+      padding: 8rem 3rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,100,45,.28) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 15% 90%, rgba(180,20,35,.2) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 50% at 85% 10%, rgba(0,146,70,.15) 0%, transparent 55%),
+        var(--black);
+    }
+
+    .cta-section > * { position: relative; z-index: 1; }
+
+    .cta-headline {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: var(--bianco);
+      margin-bottom: .6rem;
+    }
+
+    .cta-headline .green { color: var(--verde-light); }
+    .cta-headline .red   { color: var(--rosso-light); }
+
+    .cta-quote {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--bianco-dim);
+      margin-bottom: .4rem;
+    }
+
+    .cta-translate {
+      font-family: 'Cinzel', serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+
+    .cta-note {
+      font-size: .9rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+    }
+
+    /* ────────────────────────
+       FOOTER
+    ──────────────────────── */
+    .site-footer {
+      background: var(--near-black);
+      border-top: 1px solid var(--border-white);
+      padding: 3.5rem 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--verde-light);
+      margin-bottom: .8rem;
+    }
+
+    .footer-tricolore {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .8rem;
+    }
+
+    .footer-tricolore span {
+      font-size: .65rem;
+      font-family: 'Cinzel', serif;
+      letter-spacing: .15em;
+    }
+
+    .footer-motto {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: .92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      font-family: 'Cinzel', serif;
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+
+    .footer-links a:hover { color: var(--verde-light); }
+
+    .footer-copy {
+      font-family: 'Cinzel', serif;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      color: var(--dark-4);
+    }
+
+    /* ────────────────────────
+       RESPONSIVE GLOBAL
+    ──────────────────────── */
+    @media (max-width: 760px) {
+      .section { padding: 4.5rem 1.5rem; }
+      .site-header { padding: 0 1.5rem; }
+      .cta-section { padding: 5.5rem 1.5rem; }
+      .hero { padding: 8rem 1.5rem 5rem; }
+      .hero-stats { flex-direction: row; }
+      .site-footer { padding: 3rem 1.5rem 2rem; }
+      .feature-strip { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-stats { border: none; flex-wrap: wrap; gap: .8rem; }
+      .stat-item { border: 1px solid var(--border-green); border-radius: 5px; flex: 0 0 calc(50% - .4rem); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Fixed tricolore stripe ── -->
+<div class="tricolore-bar"></div>
+
+<!-- ────────────────── NAVIGATION ────────────────── -->
+<header class="site-header">
+  <a href="italian-learning.html" class="logo">&#127470;&#127481; Parla <span>Italiano</span></a>
+  <nav>
+    <ul class="site-nav">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#start" class="nav-cta">Start Free</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ────────────────── HERO ────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">&#9830;&ensp;La Bella Lingua&ensp;&#9830;</p>
+
+  <h1 class="hero-title">
+    Parla <span class="accent-word">Italiano</span><br>
+    con <span class="accent-red">Passione</span>
+  </h1>
+
+  <p class="hero-tagline">"To have another language is to possess a second soul."</p>
+  <p class="hero-sub">From beginner to fluent — structured, cultural, authentic</p>
+
+  <div class="hero-cta-group">
+    <a href="#start" class="btn-green">&#9830;&ensp;Begin for Free</a>
+    <a href="#courses" class="btn-ghost">Explore Courses&ensp;&#8594;</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-number">12,000+</div>
+      <div class="stat-label">Active Students</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">85+</div>
+      <div class="stat-label">Lessons</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Levels</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4.9&thinsp;★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── FEATURE STRIP ────────────────── -->
+<div class="feature-strip">
+  <div class="feature-strip-inner">
+    <div class="feature-item">
+      <span class="fi-icon">&#9989;</span>
+      <span class="fi-text">No Credit Card Required</span>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">&#127760;</span>
+      <span class="fi-text">Learn from Anywhere</span>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">&#127483;</span>
+      <span class="fi-text">Native Speaker Audio</span>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">&#127942;</span>
+      <span class="fi-text">CILS Exam Preparation</span>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">&#128197;</span>
+      <span class="fi-text">Lifetime Access</span>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────── WHY ITALIAN ────────────────── -->
+<section class="section section-darker">
+  <div class="section-inner">
+    <p class="eyebrow">&#9830;&ensp;Perché l'Italiano&ensp;&#9830;</p>
+    <h2 class="section-title">Why Learn Italian?</h2>
+    <p class="section-sub">Spoken by 85 million people across four continents, Italian unlocks art, history, and la dolce vita itself.</p>
+    <div class="tricolore-divider"><span>Via alla Conoscenza</span></div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">&#127981;</span>
+        <h3>Art &amp; Architecture</h3>
+        <p>Read Dante, Petrarch, and Boccaccio in their original tongue. Walk through the Uffizi and understand every caption and inscription without a translator.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">&#127829;</span>
+        <h3>Food &amp; Wine Culture</h3>
+        <p>Order with confidence in Rome, Florence, and Naples. Understand a menu, converse with a sommelier, and unlock the authentic flavours of la cucina italiana.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">&#127929;</span>
+        <h3>Music &amp; Opera</h3>
+        <p>Italian is the language of music — allegro, forte, bel canto. Grasp Verdi and Puccini's librettos as living poetry, not translated text.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">&#127968;</span>
+        <h3>Heritage &amp; Family</h3>
+        <p>Over 17 million Americans claim Italian heritage. Reconnect with your roots, read ancestral documents, and converse with relatives in the old country.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">&#128188;</span>
+        <h3>Business &amp; Trade</h3>
+        <p>Italy is the world's ninth-largest economy. From fashion to engineering, speaking Italian opens doors in Milan, Bologna, and beyond.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">&#127758;</span>
+        <h3>Gateway Language</h3>
+        <p>Master Italian and Spanish, French, and Portuguese become dramatically more accessible. It is the most phonetic of the major Romance tongues.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── COURSE LEVELS ────────────────── -->
+<section id="courses" class="section section-green">
+  <div class="section-inner">
+    <p class="eyebrow">&#9830;&ensp;I Nostri Corsi&ensp;&#9830;</p>
+    <h2 class="section-title">Choose Your Level</h2>
+    <p class="section-sub">Three structured progressions — built around authentic Italian as it is actually spoken.</p>
+    <div class="tricolore-divider"><span>Scegli il Tuo Livello</span></div>
+
+    <div class="levels-grid">
+
+      <!-- Beginner -->
+      <div class="level-card card-beginner">
+        <span class="level-badge badge-green">Beginner</span>
+        <div class="level-num">I</div>
+        <div class="level-name">Foundations</div>
+        <div class="level-italian">Livello Base</div>
+        <p class="level-desc">
+          Start from zero. Build phonetic confidence, master daily vocabulary, and learn to navigate real Italian life — greetings, travel, food, and time.
+        </p>
+        <ul class="level-list">
+          <li>Pronunciation &amp; the Italian alphabet</li>
+          <li>Greetings, numbers, colours &amp; time</li>
+          <li>Present tense &amp; core verb groups</li>
+          <li>Eating out, shopping &amp; travel basics</li>
+          <li>Gender, articles &amp; adjective agreement</li>
+        </ul>
+        <a href="#start" class="level-btn btn-outline-green">Start Foundations</a>
+      </div>
+
+      <!-- Intermediate — Featured -->
+      <div class="level-card card-featured">
+        <span class="level-badge badge-white">Most Popular</span>
+        <div class="level-num">II</div>
+        <div class="level-name">Conversazione</div>
+        <div class="level-italian">Livello Intermedio</div>
+        <p class="level-desc">
+          Move from phrases to flowing conversation. Tackle past and future tenses, subjunctive mood, and the idiomatic expressions that mark a true speaker.
+        </p>
+        <ul class="level-list">
+          <li>Past, future &amp; conditional tenses</li>
+          <li>Subjunctive &amp; imperative moods</li>
+          <li>Regional accents &amp; Italian dialects</li>
+          <li>Cinema, music &amp; current events</li>
+          <li>Formal vs. informal registers</li>
+        </ul>
+        <a href="#start" class="level-btn btn-solid-green">Start Conversazione</a>
+      </div>
+
+      <!-- Advanced -->
+      <div class="level-card card-advanced">
+        <span class="level-badge badge-red">Advanced</span>
+        <div class="level-num">III</div>
+        <div class="level-name">Padronanza</div>
+        <div class="level-italian">Livello Avanzato</div>
+        <p class="level-desc">
+          Achieve mastery. Read literature, negotiate in business, and engage in nuanced debate — all with the precision and elegance Italian demands.
+        </p>
+        <ul class="level-list">
+          <li>Literary Italian &amp; classic texts</li>
+          <li>Business correspondence &amp; legal language</li>
+          <li>Advanced subjunctive &amp; complex syntax</li>
+          <li>Journalism, rhetoric &amp; essay writing</li>
+          <li>CILS / PLIDA exam preparation</li>
+        </ul>
+        <a href="#start" class="level-btn btn-outline-red">Start Padronanza</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── CURRICULUM ────────────────── -->
+<section id="curriculum" class="section section-darker">
+  <div class="section-inner">
+    <p class="eyebrow">&#9830;&ensp;Il Programma&ensp;&#9830;</p>
+    <h2 class="section-title">What You Will Learn</h2>
+    <p class="section-sub">Every skill you need to go from silence to fluency — woven together in one cohesive curriculum.</p>
+    <div class="tricolore-divider"><span>Struttura del Corso</span></div>
+
+    <div class="curriculum-grid">
+      <div class="curriculum-card">
+        <span class="cc-icon">&#128172;</span>
+        <h3>Conversation</h3>
+        <p>Real dialogue practice modelled on everyday Italian life — cafés, markets, trains, dinner tables, and offices.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#128218;</span>
+        <h3>Grammar</h3>
+        <p>Clear, progressive grammar explanations with the emphasis on usage — not rote rules, but living, breathing structure.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#128081;</span>
+        <h3>Vocabulary</h3>
+        <p>Thematic word-sets built around frequency and cultural context, reinforced with spaced-repetition exercises.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#127897;</span>
+        <h3>Listening</h3>
+        <p>Authentic audio from native speakers across multiple regions — news, podcasts, songs, and spontaneous speech.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#9997;</span>
+        <h3>Writing</h3>
+        <p>From postcards to formal letters — structured writing practice with direct feedback on grammar and style.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#127982;</span>
+        <h3>Pronunciation</h3>
+        <p>Phonetic drills, minimal-pair training, and prosody work so you sound like you truly belong in the piazza.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#127981;</span>
+        <h3>Cultural Immersion</h3>
+        <p>Art, film, cuisine, history, and customs woven directly into each lesson — language as a window into civilisation.</p>
+      </div>
+      <div class="curriculum-card">
+        <span class="cc-icon">&#128203;</span>
+        <h3>Certification Prep</h3>
+        <p>Targeted preparation for CILS, PLIDA, and CELI examinations — Italy's official language proficiency qualifications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── CULTURE ────────────────── -->
+<section id="culture" class="section section-red">
+  <div class="section-inner">
+    <div class="culture-split">
+      <div class="culture-text">
+        <p class="eyebrow">&#9830;&ensp;La Cultura Italiana</p>
+        <h2 class="section-title">Language is Culture</h2>
+        <div class="tricolore-divider" style="max-width:300px; margin: 1rem 0 1.5rem;">
+          <span>L'anima dell'Italia</span>
+        </div>
+        <p>
+          Italian is not merely a communication tool — it is the tongue of Dante, Michelangelo, Galileo, and Verdi. Every lesson is built around the living culture that produced this extraordinary language.
+        </p>
+        <p>
+          From the sonnet to the sfogliatella, from Roman law to Renaissance philosophy, our curriculum uses culture as the scaffolding on which grammar and vocabulary naturally take hold. Language learned this way is language that is truly felt — and truly remembered.
+        </p>
+        <a href="#start" class="btn-green">Discover the Curriculum</a>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <span class="pillar-icon">&#127981;</span>
+          <div class="pillar-name">Art &amp; History</div>
+          <div class="pillar-it">Arte e Storia</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">&#127829;</span>
+          <div class="pillar-name">Cuisine</div>
+          <div class="pillar-it">La Cucina</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">&#127929;</span>
+          <div class="pillar-name">Music</div>
+          <div class="pillar-it">La Musica</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">&#127974;</span>
+          <div class="pillar-name">Architecture</div>
+          <div class="pillar-it">L'Architettura</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">&#127968;</span>
+          <div class="pillar-name">Regional Life</div>
+          <div class="pillar-it">Vita Regionale</div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">&#128214;</span>
+          <div class="pillar-name">Literature</div>
+          <div class="pillar-it">La Letteratura</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── TESTIMONIALS ────────────────── -->
+<section id="testimonials" class="section section-darker">
+  <div class="section-inner">
+    <p class="eyebrow">&#9830;&ensp;Le Testimonianze&ensp;&#9830;</p>
+    <h2 class="section-title">What Our Students Say</h2>
+    <p class="section-sub">Join thousands of students who have transformed their relationship with the Italian language.</p>
+    <div class="tricolore-divider"><span>Voci dei Nostri Studenti</span></div>
+
+    <div class="test-grid">
+
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">
+          I had tried two other platforms and given up both times. Parla Italiano was different from the first lesson. The cultural context made vocabulary actually stick — within six weeks I was holding real conversations in Rome.
+        </p>
+        <div class="author-row">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="author-name">Margaret R.</div>
+            <div class="author-detail">Chicago &mdash; Intermediate Level</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">
+          As someone preparing for my CILS B2 examination, I needed serious structure — not just flashcard apps. The Advanced level gave me exactly that: rigorous grammar alongside genuine literary texts. I passed with distinction.
+        </p>
+        <div class="author-row">
+          <div class="author-avatar">DP</div>
+          <div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="author-name">David P.</div>
+            <div class="author-detail">London &mdash; Advanced Level</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">
+          My grandparents spoke Italian at home and I always felt locked out of those conversations. After three months, I called my nonna and we spoke — really spoke — for the first time. Worth every moment.
+        </p>
+        <div class="author-row">
+          <div class="author-avatar">SC</div>
+          <div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="author-name">Sofia C.</div>
+            <div class="author-detail">Boston &mdash; Foundations Level</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────── FINAL CTA ────────────────── -->
+<section id="start" class="cta-section">
+  <p class="eyebrow" style="font-size:.72rem; letter-spacing:.5em; color:var(--verde-light); margin-bottom:1rem">
+    &#9830;&ensp;Inizia Oggi&ensp;&#9830;
+  </p>
+  <h2 class="cta-headline">
+    Begin Your <span class="green">Italian</span> <span class="red">Journey</span>
+  </h2>
+  <p class="cta-quote">&ldquo;Il viaggio di mille miglia inizia con un singolo passo.&rdquo;</p>
+  <p class="cta-translate">&#9830;&ensp;A journey of a thousand miles begins with a single step&ensp;&#9830;</p>
+
+  <div style="display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem">
+    <a href="#courses" class="btn-green">&#9830;&ensp;Start Free Today</a>
+    <a href="#courses" class="btn-red">View All Courses&ensp;&#8594;</a>
+  </div>
+
+  <p class="cta-note">No credit card required &nbsp;&#9830;&nbsp; Cancel anytime &nbsp;&#9830;&nbsp; Full access for 14 days</p>
+</section>
+
+<!-- ────────────────── FOOTER ────────────────── -->
+<footer class="site-footer">
+  <div class="footer-logo">&#127470;&#127481; Parla Italiano</div>
+
+  <div class="footer-tricolore">
+    <span style="color:var(--verde)">&#9830;</span>
+    <span style="color:var(--bianco-dim)">La Bella Lingua</span>
+    <span style="color:var(--rosso)">&#9830;</span>
+  </div>
+
+  <p class="footer-motto">Lingua est anima gentis — Language is the soul of a people</p>
+
+  <div class="footer-links">
+    <a href="#courses">Courses</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#culture">Culture</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#start">Start Free</a>
+  </div>
+
+  <p class="footer-copy">&copy; 2026 Parla Italiano &nbsp;&#9830;&nbsp; All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
